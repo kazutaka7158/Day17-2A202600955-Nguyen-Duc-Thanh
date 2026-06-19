@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 – Present Board – G06-062</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --line: #2b3040;
+    --ink: #e6e9f0;
+    --muted: #9aa3b5;
+    --red: #ff6b6b;
+    --redbg: #2a1820;
+    --green: #4ecdc4;
+    --greenbg: #14241f;
+    --accent: #ffd166;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 32px;
+    line-height: 1.45;
+  }
+  .header { max-width: 1240px; margin: 0 auto 20px; }
+  .header h1 { font-size: 24px; font-weight: 700; }
+  .header .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .board {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .card h2 { font-size: 17px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .card .note { color: var(--muted); font-size: 13px; }
+  .quote {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+  }
+  .cost { background: var(--redbg); border-color: #4a2730; }
+  .cost .tag { color: var(--red); }
+  .cheap .tag { color: var(--green); }
+  .pill {
+    display: inline-block; font-size: 12px; padding: 2px 8px;
+    border-radius: 999px; margin: 2px 4px 2px 0;
+  }
+  .pill.red { background: var(--redbg); color: var(--red); }
+  .pill.green { background: var(--greenbg); color: var(--green); }
+  .pipeline {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px; color: var(--accent);
+    background: #11141c; padding: 8px 10px; border-radius: 8px;
+    margin: 6px 0 10px; display: inline-block;
+  }
+  .artifact-slot {
+    margin-top: 10px; border: 1px dashed var(--line); border-radius: 8px;
+    height: 96px; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 12px; text-align: center;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .dots { letter-spacing: 2px; }
+  .verdict { margin-top: 10px; font-size: 13px; }
+  .verdict b.win { color: var(--green); }
+  .verdict b.weak { color: var(--red); }
+  .flow-arrow {
+    max-width: 1240px; margin: 6px auto; text-align: center;
+    color: var(--accent); font-size: 13px; font-weight: 600;
+  }
+  .footer {
+    max-width: 1240px; margin: 18px auto 0; color: var(--muted);
+    font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px;
+  }
+  .footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Day 17 · Present Board — Cheaper Ways to Test</h1>
+    <div class="sub">AI Trợ Lý Học Ngoại Ngữ Qua Hội Thoại (G06-062) · Nguyễn Đức Thành · 2A202600955</div>
+  </div>
+
+  <div class="board">
+    <!-- 1 -->
+    <div class="card cheap">
+      <span class="tag">① Hypothesis</span>
+      <p class="quote">"Học sinh sẽ chịu mở miệng nói tiếng Anh với một AI không phán xét, và feedback tức thì làm các em tự tin hơn — chứ không làm nản."</p>
+      <p class="note">→ Đây là giả định nền tảng &amp; rủi ro nhất. Nếu sai, toàn bộ giá trị "luyện nói qua hội thoại" sụp.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="card cost">
+      <span class="tag">② Current Approach — đắt / chậm</span>
+      <h2>Build full voice pipeline</h2>
+      <div class="pipeline">Input → ASR → LLM → TTS → Output</div>
+      <p>❌ Phải xong cả 3 mắt xích chạy realtime <b>trước khi</b> biết học sinh có chịu nói không.</p>
+      <p class="note">💸 Tốn: tích hợp ASR (giọng Anh accent Việt của trẻ), TTS, xử lý độ trễ, data giọng trẻ em, chi phí API.</p>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓ &nbsp; Còn cách nào <u>rẻ hơn</u> để test cùng 1 hypothesis? &nbsp; ↓</div>
+
+  <div class="board">
+    <!-- 3 -->
+    <div class="card cheap">
+      <span class="tag">③ Test A — Wizard-of-Oz voice</span>
+      <p>Người đứng sau <b>đóng giả cả pipeline</b> ASR→LLM→TTS qua voice call (nghe → ChatGPT → đọc lại).</p>
+      <p class="note">→ Học: học sinh có thật sự <b>NÓI</b> không, feedback làm tự tin hay nản.</p>
+      <span class="pill green">Sát hành vi thật nhất</span>
+    </div>
+
+    <!-- 4 -->
+    <div class="card cheap">
+      <span class="tag">④ Test B — Text-only LLM</span>
+      <p>Custom GPT, <b>bỏ ASR + TTS</b>. Học sinh gõ chữ, AI trả lời + sửa lỗi nhẹ + gợi ý câu khi bí.</p>
+      <p class="note">→ Học: chất lượng &amp; độ phù hợp của feedback từ LLM.</p>
+      <span class="pill green">Rẻ &amp; nhanh dựng</span>
+    </div>
+
+    <!-- 5 -->
+    <div class="card cheap">
+      <span class="tag">⑤ Test C — Storyboard + phỏng vấn</span>
+      <p>Vẽ mockup + 2 feedback mẫu (1 động viên, 1 sửa lỗi). Phỏng vấn học sinh &amp; phụ huynh.</p>
+      <p class="note">→ Học: desirability + trust + lo ngại (an toàn cho trẻ).</p>
+      <span class="pill green">Không cần code</span>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <span class="tag">⑥ So sánh trade-off</span>
+      <table>
+        <tr><th>Tiêu chí</th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td>Gần hành vi thật</td><td class="dots">●●●</td><td class="dots">●●</td><td class="dots">●</td></tr>
+        <tr><td>Rẻ / nhanh</td><td class="dots">●●</td><td class="dots">●●●</td><td class="dots">●●●</td></tr>
+        <tr><td>Test "có chịu nói"</td><td class="dots">●●●</td><td class="dots">—</td><td class="dots">●</td></tr>
+      </table>
+      <div class="verdict">
+        Thuyết phục nhất: <b class="win">A (WoZ)</b> &nbsp;·&nbsp; Dễ bị phản biện nhất: <b class="weak">C (Storyboard)</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>Câu hỏi muốn lớp phản biện:</b> Kết quả WoZ (có người đứng sau) có còn đúng khi thay bằng ASR/TTS thật, với độ trễ &amp; lỗi nhận giọng không? &nbsp;|&nbsp; Feedback tới mức nào thì giúp tự tin, tới mức nào thì làm nản?
+  </div>
+</body>
+</html>
